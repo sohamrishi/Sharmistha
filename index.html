@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love!</title>
+    <style>
+        :root {
+            --primary-pink: #ff6b81;
+            --secondary-pink: #ff4757;
+            --bg-color: #fff5f6;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--primary-pink);
+            opacity: 0.6;
+            animation: float Up 6s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 600px;
+            width: 90%;
+            margin: 50px auto;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-pink);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+
+        /* Card Section */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 129, 0.15);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Interactive Gift Box */
+        .gift-box {
+            margin: 20px auto;
+            cursor: pointer;
+            font-size: 5rem;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-left: 4px solid var(--primary-pink);
+            background: #fff0f2;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Audio Control */
+        .music-btn {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        .music-btn:hover {
+            background: var(--secondary-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1>Happy Birthday, Moon! ❤️</h1>
+            <p class="subtitle">To the most beautiful person in my world...</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>My Birthday Wish For You</h2>
+                <br>
+                <p>Today is all about celebrating you—the incredible smiles you bring into my life, the warmth of your laughter, and the beautiful person you are every single day. Distance or time doesn't matter when someone means the absolute universe to you.</p>
+                <br>
+                <p>May this year bring you endless joy, success in everything you strive for, and all the love you so deeply deserve.</p>
+            </div>
+
+            <div class="card">
+                <h3>Click the gift to unpack your surprise! 🎁</h3>
+                <div class="gift-box" id="giftBox">🎁</div>
+                <div class="hidden-message" id="hiddenMessage">
+                    <strong>Surprise! 💖</strong><br>
+                    "I am incredibly lucky to have you in my life. Thank you for being my constant, my joy, and my favorite person. Happy Birthday, love! Here's to making many more beautiful memories together."
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Generate Floating Hearts Background
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; // 3-6 seconds
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px'; // 15-30px
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Interactive Gift Box Logic
+        const giftBox = document.getElementById('giftBox');
+        const message = document.getElementById('hiddenMessage');
+
+        giftBox.addEventListener('click', () => {
+            if (giftBox.innerHTML === '🎁') {
+                giftBox.innerHTML = '🎉';
+                message.style.display = 'block';
+            } else {
+                giftBox.innerHTML = '🎁';
+                message.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
